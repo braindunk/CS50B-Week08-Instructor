@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>CS50B Week 8 Example 4 Live: jQuery Library</title>
+        <!-- include meta viewport element -->
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <!-- load the bootstrap stylesheet from local files -->
+        <link href="vendor/bootstrap.min.css" rel="stylesheet">
+        <!-- load jquery js library -->
+        <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
+        <style>
+          #myheading {
+            color: green;
+          }
+        </style>
+    </head>
+    <body>
+      <h1 id="myheading">Hello from HTML!</h1>
+      <button id="button1">Click Me</button>
+      <button id="button2">Click Me</button>
+
+      <!-- out custom script -->
+      <script>
+        // jquery lets us find html elements in the current document using css selector strings
+        // it defines a function called $() that takes strings with css selectors and returns objects
+        
+        // using jQuery $() to attach a function to the click event for an element
+        function myCode() {
+          $("#myheading").css('background-color', '#ffff00');
+          $('#myheading').html('<em>Wow</em>');
+        }
+        $('#button1').click( myCode );
+
+        // same functionality using pure javascript without jquery
+        function myCode2() {
+          // next line is same as $("#myheading").css('background-color', '#ffff00');
+          // next line is same as $('#myheading').html('<em>Wow</em>');
+          document.getElementById('myheading').style.backgroundColor = '#00ffff';
+          document.getElementById('myheading').innerHTML = '<em>What?</em>';
+        }
+        // next line is same as $('#button1').click( myCode );
+        document.getElementById('button2').addEventListener('click', myCode2);
+      </script>
+    </body>
+</html>

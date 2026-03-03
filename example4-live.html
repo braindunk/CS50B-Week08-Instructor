@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+      <title>CS50B Week 8 Example 4 Live</title>
+      <!-- include meta viewport element -->
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <!-- load jquery js library using local instead of cdn-hosted -->
+      <script src="vendor/jquery-3.7.1.min.js"></script>
+      <!-- load the bootstrap stylesheet from local files -->
+      <link href="vendor/bootstrap.min.css" rel="stylesheet">
+      <!-- load your own custom css file last so your rules override default bootstrap rules -->
+      <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+      <div id="modal1">Hello...</div>
+      <p class="myclass">1</p>
+      <p class="myclass">2</p>
+      <p class="myclass">3</p>
+
+      <!-- carousel -->
+      <div id="carousel1" class="carousel slide" onclick="advanceSlide()">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="assets/1.jpg" class="d-block w-100" alt="...">
+          </div>
+          <div class="carousel-item">
+            <img src="assets/2.jpg" class="d-block w-100" alt="...">
+          </div>
+          <div class="carousel-item">
+            <img src="assets/3.jpg" class="d-block w-100" alt="...">
+          </div>
+        </div>
+      </div>
+      <!-- 1. load the bundled bootstrap JavaScript library from local files -->
+      <script src="vendor/bootstrap.bundle.min.js"></script>
+      <!-- 2. your own custom script using JavaScript is best placed 
+      AFTER the other JavaScript files we load -->
+      <script>
+        // as soon as page loads, we manually activating the div as a bootstrap carousel
+        let myCarousel = new bootstrap.Carousel('#carousel1');
+        
+        function advanceSlide() {
+          // custom js code to find the bootstrap carousel 
+          // let myElement = document.getElementById('carousel1');
+          // let myElementFromJquery = $('#carousel1');
+          // to ask bootstrap to connect my code to the interactive component that is carousel
+          // let myCarousel = bootstrap.Carousel.getInstance(myElement);
+          // use the next() method from bootstrap's carousel to advance the slide
+          myCarousel.next();
+        }
+
+        
+        // jQuery has $() to find html element using css selector
+        let x = $('#modal1');
+        console.log(x);
+        x.text("Wow!");
+        // find all matching elements with class
+        let y = $('.myclass');
+        y.css('color','orange');
+      </script>
+    </body>
+</html>
